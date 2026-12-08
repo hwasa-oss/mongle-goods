@@ -380,10 +380,10 @@
         </div>
         <div class="filters">
           <button class="filter-btn active" onclick="filterGoods('all', this)">전체</button>
-          <button class="filter-btn" onclick="filterGoods('custom', this)">기념일·백일돌·단체</button>
           <button class="filter-btn" onclick="filterGoods('keyring', this)">키링·아크릴</button>
           <button class="filter-btn" onclick="filterGoods('sticker', this)">스티커·문구</button>
           <button class="filter-btn" onclick="filterGoods('living', this)">파우치·리빙</button>
+          <button class="filter-btn" onclick="filterGoods('custom', this)">맞춤·기념일 스페셜</button>
         </div>
       </div>
 
@@ -436,7 +436,8 @@
           <label for="inqNote">원하시는 상품 및 수량</label>
           <textarea id="inqNote" placeholder="장바구니에 담은 상품이나 원하시는 구성을 적어 주세요."></textarea>
         </div>
-        <button type="submit" class="submit-btn">주문 · 제작 문의 저장하기</button>
+        <button type="submit" class="submit-btn">문의 접수하기</button>
+        <div style="font-size:11px; color:var(--ink-muted); margin-top:8px; text-align:center;">접수 시 주문 내역을 바로 메일·카카오톡으로 전달할 수 있어요</div>
         <div class="saved-notice" id="savedNotice"></div>
       </form>
     </section>
@@ -447,6 +448,10 @@
       <div>
         <div class="foot-brand">몽글 굿즈 스튜디오</div>
         <div>대표: 김민혜 · 오리지널 캐릭터 굿즈 디자인 &amp; 스튜디오</div>
+        <div style="margin-top:6px; font-size:12px; color:var(--ink-muted); line-height:1.5;">
+          배송비: 기본 3,000원 (3만원 이상 무료배송) · 제작 기간: 1~5영업일<br/>
+          교환/환불: 맞춤 제작 굿즈는 시안 확정 후 제작이 시작되어 단순 변심 교환·환불이 어렵습니다. (파손·오배송 100% 교환)
+        </div>
       </div>
       <div>
         <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:flex-end; margin-bottom:6px;">
@@ -482,41 +487,19 @@
     </div>
   </div>
 
+  <!-- Product Detail Modal -->
+  <div class="modal-bg" id="detailModal" onclick="if(event.target===this) closeDetail()">
+    <div class="modal" style="max-width:460px;">
+      <div class="modal-head">
+        <h3 id="dtTitle">상품 상세 정보</h3>
+        <button class="close-btn" onclick="closeDetail()">✕</button>
+      </div>
+      <div id="dtBody"></div>
+    </div>
+  </div>
+
   <script>
     const PRODUCTS = [
-      {
-        id: 'baby-special',
-        cat: 'custom',
-        catLabel: '백일·돌 스페셜',
-        badge: 'SPECIAL',
-        badgeClass: 'badge-best',
-        title: '아기 백일·돌 스페셜 제작',
-        desc: '아기 이름·사진·생일 문구가 들어간 세상에 하나뿐인 백일·돌 스페셜 굿즈 & 답례품',
-        price: 25000,
-        img: 'images/item_baby_special.jpg'
-      },
-      {
-        id: 'anniversary-special',
-        cat: 'custom',
-        catLabel: '기념일·고희연',
-        badge: 'SPECIAL',
-        badgeClass: 'badge-best',
-        title: '결혼기념일 · 고희연(칠순) 스페셜',
-        desc: '고희연·칠순·팔순, 결혼기념일 등 소중한 날을 위한 아크릴 액자·감사패·기념 답례품',
-        price: 29000,
-        img: 'images/item_anniversary.jpg'
-      },
-      {
-        id: 'custom-group-tee',
-        cat: 'custom',
-        catLabel: '개인맞춤·단체티',
-        badge: 'CUSTOM',
-        badgeClass: 'badge-new',
-        title: '개인맞춤 머그컵 · 스티커 · 단체티',
-        desc: '가족티·동호회·행사 단체티와 나만의 사진·문구 머그컵·스티커 맞춤 제작',
-        price: 15000,
-        img: 'images/item_custom_tee.jpg'
-      },
       {
         id: 'keyring-set',
         cat: 'keyring',
@@ -525,6 +508,10 @@
         badgeClass: 'badge-best',
         title: '아기 유령 & 아기 용 아크릴 키링',
         desc: '양면 고선명 인쇄 · 골드 별고리 포함 2종 세트',
+        size: '약 50 × 55mm (고리 포함 95mm)',
+        material: '양면 코팅 고투명 아크릴 3T · 골드 별고리',
+        moq: '1세트 (2종)부터',
+        leadTime: '1~2영업일 내 출고',
         price: 12000,
         img: 'images/item_keyring.jpg'
       },
@@ -536,6 +523,10 @@
         badgeClass: 'badge-new',
         title: '몽글 홀로그램 리무버블 스티커팩',
         desc: '노트북·다이어리에 자국 없이 붙이는 방수 코팅 10매',
+        size: '개당 45 ~ 65mm (10매 1세트)',
+        material: '리무버블 방수 홀로그램 PVC',
+        moq: '1팩부터',
+        leadTime: '1~2영업일 내 출고',
         price: 4500,
         img: 'images/item_sticker.jpg'
       },
@@ -547,6 +538,10 @@
         badgeClass: 'badge-best',
         title: '아기 용 자수 캔버스 미니 파우치',
         desc: '화장품·에어팟·보조배터리 쏙 들어가는 탄탄한 면 100%',
+        size: '150 × 120 × 40mm',
+        material: '10수 캔버스 면 100% · 고밀도 자수',
+        moq: '1개부터',
+        leadTime: '1~2영업일 내 출고',
         price: 16000,
         img: 'images/item_pouch.jpg'
       },
@@ -558,8 +553,57 @@
         badgeClass: 'badge-new',
         title: '스마일 아기 유령 세라믹 머그 350ml',
         desc: '전자레인지·식기세척기 사용 가능한 도톰한 국내산 도자기',
+        size: '지름 80 × 높이 95mm (350ml)',
+        material: '국내산 세라믹 도자기',
+        moq: '1개부터',
+        leadTime: '1~2영업일 내 출고',
         price: 14500,
         img: 'images/item_mug.jpg'
+      },
+      {
+        id: 'baby-special',
+        cat: 'custom',
+        catLabel: '백일·돌 스페셜',
+        badge: 'SPECIAL',
+        badgeClass: 'badge-best',
+        title: '아기 백일·돌 스페셜 제작',
+        desc: '아기 이름·사진·생일 문구가 들어간 세상에 하나뿐인 백일·돌 스페셜 굿즈 & 답례품',
+        size: '아크릴 스탠드 120×150mm / 답례품 맞춤',
+        material: '고투명 아크릴 5T · 방수 스티커 · 선물 박스',
+        moq: '1세트부터 (답례품 소량 가능)',
+        leadTime: '시안 확정 후 3~5영업일',
+        price: 25000,
+        img: 'images/item_baby_special.jpg'
+      },
+      {
+        id: 'anniversary-special',
+        cat: 'custom',
+        catLabel: '기념일·고희연',
+        badge: 'SPECIAL',
+        badgeClass: 'badge-best',
+        title: '결혼기념일 · 고희연(칠순) 스페셜',
+        desc: '고희연·칠순·팔순, 결혼기념일 등 소중한 날을 위한 아크릴 액자·감사패·기념 답례품',
+        size: '150 × 200mm (감사패 · 액자 기준)',
+        material: '고투명 크리스탈 아크릴 · 골드 포일 각인',
+        moq: '1세트부터',
+        leadTime: '시안 확정 후 3~5영업일',
+        price: 29000,
+        img: 'images/item_anniversary.jpg'
+      },
+      {
+        id: 'custom-group-tee',
+        cat: 'custom',
+        catLabel: '개인맞춤·단체티',
+        badge: 'CUSTOM',
+        badgeClass: 'badge-new',
+        title: '개인맞춤 머그컵 · 스티커 · 단체티',
+        desc: '가족티·동호회·행사 단체티와 나만의 사진·문구 머그컵·스티커 맞춤 제작',
+        size: '머그 350ml / 티셔츠 아동~성인 3XL',
+        material: '국내산 도자기 / 코마사 20수 면 100%',
+        moq: '머그·스티커 1개~ / 단체티 10장~',
+        leadTime: '시안 확정 후 4~6영업일',
+        price: 15000,
+        img: 'images/item_custom_tee.jpg'
       }
     ];
 
@@ -572,7 +616,7 @@
       const grid = document.getElementById('goodsGrid');
       const list = currentFilter === 'all' ? PRODUCTS : PRODUCTS.filter(p => p.cat === currentFilter);
       grid.innerHTML = list.map(p => `
-        <article class="card">
+        <article class="card" style="cursor:pointer;" onclick="openDetail('${p.id}')">
           <div class="card-img-wrap">
             <img src="${p.img}" alt="${p.title}" />
             <span class="badge ${p.badgeClass}">${p.badge}</span>
@@ -583,11 +627,36 @@
             <div class="card-desc">${p.desc}</div>
             <div class="card-foot">
               <div class="price">${formatWon(p.price)}</div>
-              <button class="add-btn" onclick="addToCart('${p.id}')">+ 담기</button>
+              <button class="add-btn" onclick="event.stopPropagation(); addToCart('${p.id}')">+ 담기</button>
             </div>
           </div>
         </article>
       `).join('');
+    }
+
+    function openDetail(id) {
+      const p = PRODUCTS.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById('dtTitle').textContent = p.title;
+      document.getElementById('dtBody').innerHTML = `
+        <img src="${p.img}" alt="${p.title}" style="width:100%; aspect-ratio:1/1; object-fit:cover; border-radius:14px; margin-bottom:12px;" />
+        <p style="font-size:13px; color:var(--ink-muted); margin-bottom:12px;">${p.desc}</p>
+        <div style="background:var(--surface-soft); border:1px solid var(--border); border-radius:12px; padding:12px; font-size:12px; display:grid; gap:6px; margin-bottom:14px;">
+          <div><strong>크기</strong> · ${p.size}</div>
+          <div><strong>재질</strong> · ${p.material}</div>
+          <div><strong>최소 주문</strong> · ${p.moq}</div>
+          <div><strong>제작 기간</strong> · ${p.leadTime}</div>
+          <div><strong>배송 안내</strong> · 기본 3,000원 (3만원 이상 무료배송)</div>
+        </div>
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+          <strong style="font-size:18px;">${formatWon(p.price)}</strong>
+          <button class="pill-btn pill-accent" onclick="closeDetail(); addToCart('${p.id}')">+ 장바구니 담기</button>
+        </div>
+      `;
+      document.getElementById('detailModal').classList.add('open');
+    }
+    function closeDetail() {
+      document.getElementById('detailModal').classList.remove('open');
     }
 
     function filterGoods(cat, btn) {

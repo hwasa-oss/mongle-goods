@@ -668,9 +668,8 @@
       document.getElementById('inquiry').scrollIntoView({ behavior: 'smooth' });
     }
 
-    async function submitInquiry(e) {
+    function submitInquiry(e) {
       e.preventDefault();
-      const btn = e.target.querySelector('.submit-btn');
       const notice = document.getElementById('savedNotice');
       const data = {
         name: document.getElementById('inqName').value.trim(),
@@ -680,36 +679,21 @@
         savedAt: new Date().toLocaleString('ko-KR')
       };
       localStorage.setItem('goods_inquiry_latest', JSON.stringify(data));
-      const origBtn = btn.textContent;
-      btn.disabled = true;
-      btn.textContent = '주문서 전송 중...';
-      try {
-        const res = await fetch('https://formsubmit.co/ajax/kmh95759@naver.com', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify({
-            _subject: `[몽글 굿즈 주문·문의] ${data.name} (${data.type})`,
-            _template: 'table',
-            성함_닉네임: data.name,
-            연락처: data.phone,
-            문의종류: data.type,
-            주문상품_및_수량: data.note || '(미입력)',
-            접수시각: data.savedAt
-          })
-        });
-        notice.style.display = 'block';
-        if (res.ok) {
-          notice.textContent = `✓ ${data.name}님의 주문 문의가 정상 접수되었습니다! 담당자 확인 후 연락드릴게요.`;
-        } else {
-          notice.textContent = `✓ ${data.name}님의 문의가 저장되었습니다. 빠른 상담은 카카오톡 문의를 이용해 주세요.`;
-        }
-      } catch (err) {
-        notice.style.display = 'block';
-        notice.textContent = `✓ ${data.name}님의 문의가 저장되었습니다. 빠른 상담은 아래 카카오톡 문의를 이용해 주세요.`;
-      } finally {
-        btn.disabled = false;
-        btn.textContent = origBtn;
-      }
+      const subject = encodeURIComponent(`[몽글 굿즈 주문·문의] ${data.name} (${data.type})`);
+      const body = encodeURIComponent(
+        `성함/닉네임: ${data.name}\n연락처: ${data.phone}\n문의 종류: ${data.type}\n주문 상품 및 수량:\n${data.note || '(미입력)'}\n\n접수 시각: ${data.savedAt}`
+      );
+      notice.style.display = 'block';
+      notice.innerHTML = `
+        <div style="margin-bottom:8px;">✓ <strong>${escapeHtml(data.name)}</strong>님의 주문서가 준비되었습니다! 아래 버튼을 눌러 바로 보내주세요.</div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <a href="mailto:kmh95759@naver.com?subject=${subject}&body=${body}" style="display:inline-flex; align-items:center; gap:6px; padding:8px 14px; border-radius:999px; background:#2f2524; color:#fff; font-size:12px; font-weight:700; text-decoration:none;">✉️ 메일로 바로 보내기</a>
+          <a href="https://open.kakao.com/o/sGGfPw0i" target="_blank" rel="noopener noreferrer" style="display:inline-flex; align-items:center; gap:6px; padding:8px 14px; border-radius:999px; background:#FEE500; color:#3B1E1E; font-size:12px; font-weight:700; text-decoration:none;">💬 카카오톡으로 보내기</a>
+        </div>
+      `;
+    }
+    function escapeHtml(s) {
+      return String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
     }
 
     renderProducts();

@@ -66,11 +66,17 @@
     .brand-title { font-weight: 800; font-size: 17px; letter-spacing: -0.02em; }
     .brand-sub { font-size: 11px; color: var(--ink-muted); display: block; margin-top: -2px; }
 
-    .nav-actions { display: flex; align-items: center; gap: 8px; }
+    .nav-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
     .pill-btn {
       padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 700;
-      display: inline-flex; align-items: center; gap: 6px;
+      display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
       transition: transform 0.15s ease, background 0.15s ease;
+    }
+    @media (max-width: 480px) {
+      .nav-wrap { padding: 12px 14px; gap: 8px; }
+      .brand-title { font-size: 15px; }
+      .brand-sub { font-size: 10px; }
+      .pill-btn { padding: 7px 11px; font-size: 12px; gap: 4px; }
     }
     .pill-btn:active { transform: scale(0.97); }
     .pill-soft { background: var(--surface); border: 1px solid var(--border); color: var(--ink); }
@@ -662,8 +668,10 @@
       document.getElementById('inquiry').scrollIntoView({ behavior: 'smooth' });
     }
 
-    function submitInquiry(e) {
+    async function submitInquiry(e) {
       e.preventDefault();
+      const btn = e.target.querySelector('.submit-btn');
+      const notice = document.getElementById('savedNotice');
       const data = {
         name: document.getElementById('inqName').value.trim(),
         phone: document.getElementById('inqPhone').value.trim(),
@@ -672,9 +680,36 @@
         savedAt: new Date().toLocaleString('ko-KR')
       };
       localStorage.setItem('goods_inquiry_latest', JSON.stringify(data));
-      const notice = document.getElementById('savedNotice');
-      notice.style.display = 'block';
-      notice.textContent = `✓ ${data.name}님의 문의가 저장되었습니다. 카카오톡·이메일로도 편하게 문의해 주세요.`;
+      const origBtn = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = '주문서 전송 중...';
+      try {
+        const res = await fetch('https://formsubmit.co/ajax/kmh95759@naver.com', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({
+            _subject: `[몽글 굿즈 주문·문의] ${data.name} (${data.type})`,
+            _template: 'table',
+            성함_닉네임: data.name,
+            연락처: data.phone,
+            문의종류: data.type,
+            주문상품_및_수량: data.note || '(미입력)',
+            접수시각: data.savedAt
+          })
+        });
+        notice.style.display = 'block';
+        if (res.ok) {
+          notice.textContent = `✓ ${data.name}님의 주문 문의가 정상 접수되었습니다! 담당자 확인 후 연락드릴게요.`;
+        } else {
+          notice.textContent = `✓ ${data.name}님의 문의가 저장되었습니다. 빠른 상담은 카카오톡 문의를 이용해 주세요.`;
+        }
+      } catch (err) {
+        notice.style.display = 'block';
+        notice.textContent = `✓ ${data.name}님의 문의가 저장되었습니다. 빠른 상담은 아래 카카오톡 문의를 이용해 주세요.`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = origBtn;
+      }
     }
 
     renderProducts();

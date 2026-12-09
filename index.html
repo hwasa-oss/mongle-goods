@@ -111,6 +111,34 @@
       font-size: 15px; color: var(--ink-muted); margin-bottom: 22px; max-width: 440px;
     }
     .hero-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    /* Naver Smart Store */
+    .btn-store {
+      background: #03c75a; color: #fff;
+      box-shadow: 0 8px 20px rgba(3, 199, 90, 0.28);
+    }
+    .btn-store:hover { background: #02b351; }
+    .store-strip {
+      background: linear-gradient(90deg, #e9faf0 0%, #e8f6ff 100%);
+      border-bottom: 1px solid #d8ece2;
+    }
+    .store-strip-inner {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+      gap: 8px; padding: 8px 18px; text-align: center;
+    }
+    .store-strip-text { font-size: 12.5px; font-weight: 600; color: #2b5c46; }
+    .store-strip-link {
+      display: inline-flex; align-items: center; gap: 4px;
+      background: #03c75a; color: #fff; font-weight: 800;
+      padding: 5px 12px; border-radius: 999px; font-size: 12px;
+      white-space: nowrap;
+    }
+    .store-mini {
+      display: block; margin-top: 8px; padding: 6px 8px;
+      border-radius: 8px; background: #e9faf0; color: #028a41;
+      font-size: 11.5px; font-weight: 800; text-align: center;
+    }
+    .store-mini:hover { background: #d6f6e3; }
     .btn-lg {
       padding: 13px 22px; border-radius: 14px; font-size: 14px; font-weight: 700;
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
@@ -310,6 +338,13 @@
   </style>
 </head>
 <body>
+  <div class="store-strip">
+    <div class="container store-strip-inner">
+      <span class="store-strip-text">🛍️ 네이버 스마트스토어 <strong>몽글스튜디오홈</strong>에서 카드·네이버페이로 바로 결제하실 수 있어요</span>
+      <a class="store-strip-link" href="https://smartstore.naver.com/monglestudiohome" target="_blank" rel="noopener noreferrer">스마트스토어 바로가기 →</a>
+    </div>
+  </div>
+
   <header>
     <div class="nav-wrap">
       <a href="#" class="brand">
@@ -335,9 +370,11 @@
         <h1>일상에 <span>몽글한 귀여움</span>을<br>더하는 캐릭터 굿즈</h1>
         <p>직접 그린 오리지널 캐릭터로 만든 아크릴 키링, 리무버블 스티커, 자수 파우치와 머그컵까지. 소장용부터 선물용까지 정성껏 담아 보냅니다.</p>
         <div class="hero-btns">
+          <a href="https://smartstore.naver.com/monglestudiohome" target="_blank" rel="noopener noreferrer" class="btn-lg btn-store">🛍️ 스마트스토어에서 바로 결제하기</a>
           <a href="#goods" class="btn-lg pill-accent">굿즈 구경하기 →</a>
           <a href="#inquiry" class="btn-lg pill-soft">주문 · 대량제작 문의</a>
         </div>
+        <div style="margin-top:10px; font-size:12px; color:var(--ink-muted);">네이버 스마트스토어 <strong>몽글스튜디오홈</strong>에서 카드·네이버페이로 바로 주문하실 수 있어요.</div>
       </div>
       <div class="hero-visual">
         <img src="images/hero_goods.jpg" alt="몽글 굿즈 스튜디오 컬렉션" />
@@ -376,7 +413,7 @@
       <div class="sec-head">
         <div>
           <h2>인기 굿즈 라인업</h2>
-          <p>마음에 드는 굿즈를 장바구니에 담아 견적·주문을 바로 확인해 보세요.</p>
+          <p>마음에 드는 굿즈를 장바구니에 담거나, 네이버 스마트스토어에서 바로 결제하실 수 있어요.</p>
         </div>
         <div class="filters">
           <button class="filter-btn active" onclick="filterGoods('all', this)">전체</button>
@@ -408,6 +445,9 @@
           <a href="#inquiry" style="display:inline-flex; align-items:center; gap:8px; padding:10px 16px; border-radius:999px; background:#FFFFFF; color:#3B2E2A; border:1px solid #EBD7CE; font-weight:700; font-size:13px; text-decoration:none; user-select:text;">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
             <span>kmh95759@naver.com</span>
+          </a>
+          <a href="https://smartstore.naver.com/monglestudiohome" target="_blank" rel="noopener noreferrer" style="display:inline-flex; align-items:center; gap:8px; padding:10px 16px; border-radius:999px; background:#03C75A; color:#FFFFFF; font-weight:700; font-size:13px; text-decoration:none; box-shadow:0 2px 8px rgba(3,199,90,.18);">
+            🛍️ 스마트스토어에서 바로 구매
           </a>
         </div>
       </div>
@@ -450,7 +490,8 @@
         <div>대표: 김민혜 · 오리지널 캐릭터 굿즈 디자인 &amp; 스튜디오</div>
         <div style="margin-top:6px; font-size:12px; color:var(--ink-muted); line-height:1.5;">
           배송비: 기본 3,000원 (3만원 이상 무료배송) · 제작 기간: 1~5영업일<br/>
-          교환/환불: 맞춤 제작 굿즈는 시안 확정 후 제작이 시작되어 단순 변심 교환·환불이 어렵습니다. (파손·오배송 100% 교환)
+          교환/환불: 맞춤 제작 굿즈는 시안 확정 후 제작이 시작되어 단순 변심 교환·환불이 어렵습니다. (파손·오배송 100% 교환)<br/>
+          네이버 스마트스토어 <strong>몽글스튜디오홈</strong>에서도 카드·네이버페이로 바로 구매하실 수 있어요.
         </div>
       </div>
       <div>
@@ -462,6 +503,9 @@
           <a href="#inquiry" style="display:inline-flex; align-items:center; gap:6px; padding:6px 12px; border-radius:999px; background:#FFFFFF; color:#3B2E2A; border:1px solid #EBD7CE; font-weight:600; font-size:12px; text-decoration:none; user-select:text;">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
             <span>kmh95759@naver.com</span>
+          </a>
+          <a href="https://smartstore.naver.com/monglestudiohome" target="_blank" rel="noopener noreferrer" style="display:inline-flex; align-items:center; gap:6px; padding:6px 12px; border-radius:999px; background:#03C75A; color:#FFFFFF; font-weight:700; font-size:12px; text-decoration:none;">
+            🛍️ 네이버 스마트스토어
           </a>
         </div>
         <div>평일 10:00 – 18:00 · © 2026 몽글 굿즈 스튜디오</div>
@@ -481,6 +525,10 @@
         <span>예상 결제 금액</span>
         <span id="cartTotal">0원</span>
       </div>
+      <a class="pill-btn btn-store" style="width:100%; justify-content:center; padding:13px;" href="https://smartstore.naver.com/monglestudiohome" target="_blank" rel="noopener noreferrer">
+        🛍️ 네이버 스마트스토어에서 결제하기
+      </a>
+      <div style="font-size:11px; color:var(--ink-muted); text-align:center; margin:6px 0 10px;">스마트스토어에서 카드·네이버페이로 바로 결제할 수 있어요</div>
       <button class="pill-btn pill-accent" style="width:100%; justify-content:center; padding:13px;" onclick="fillInquiryFromCart()">
         이 구성으로 주문 문의 작성하기
       </button>
@@ -499,7 +547,25 @@
   </div>
 
   <script>
+    const STORE_URL = 'https://smartstore.naver.com/monglestudiohome';
+
     const PRODUCTS = [
+      {
+        id: 'newyear-sheep-sticker',
+        cat: 'sticker',
+        catLabel: '스티커·문구',
+        badge: 'NEW 2027',
+        badgeClass: 'badge-new',
+        title: '2027 새해 아기 양 원형 답례품 스티커',
+        desc: '포근한 아기 양 캐릭터 새해 답례품 스티커 · 소형 3cm·중형 5cm·대형 7cm',
+        size: '원형 · 소형 3cm / 중형 5cm / 대형 7cm',
+        material: '방수 코팅 스티커 (무광 코팅)',
+        moq: '1장부터',
+        leadTime: '주문 확인 후 영업일 4일 이내 발송',
+        price: 3000,
+        img: 'images/item_newyear_sheep.jpg',
+        storeUrl: STORE_URL + '/products/13936921543'
+      },
       {
         id: 'keyring-set',
         cat: 'keyring',
@@ -629,6 +695,7 @@
               <div class="price">${formatWon(p.price)}</div>
               <button class="add-btn" onclick="event.stopPropagation(); addToCart('${p.id}')">+ 담기</button>
             </div>
+            ${p.storeUrl ? `<a class="store-mini" href="${p.storeUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">🛍️ 스마트스토어에서 바로 구매 →</a>` : ''}
           </div>
         </article>
       `).join('');
@@ -652,6 +719,8 @@
           <strong style="font-size:18px;">${formatWon(p.price)}</strong>
           <button class="pill-btn pill-accent" onclick="closeDetail(); addToCart('${p.id}')">+ 장바구니 담기</button>
         </div>
+        <a class="btn-lg btn-store" style="width:100%; margin-top:10px; justify-content:center;" href="${p.storeUrl || STORE_URL}" target="_blank" rel="noopener noreferrer">네이버 스마트스토어에서 구매하기</a>
+        <div style="font-size:11px; color:var(--ink-muted); text-align:center; margin-top:6px;">카드·네이버페이 결제 · 스마트스토어에서 바로 주문하실 수 있어요</div>
       `;
       document.getElementById('detailModal').classList.add('open');
     }

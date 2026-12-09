@@ -341,7 +341,10 @@
       .foot-top { grid-template-columns: 1fr; gap: 24px; }
     }
     @media (max-width: 760px) {
+      header { position: static; }
       .head-main { grid-template-columns: 1fr auto; gap: 10px 12px; padding-top: 14px; padding-bottom: 12px; }
+      section.block { scroll-margin-top: 16px; }
+      #inquiry, #notice { scroll-margin-top: 16px; }
       .brand-name { font-size: 19px; }
       .search { grid-column: 1 / -1; max-width: none; order: 3; }
       .utils { gap: 14px; font-size: 12.5px; }

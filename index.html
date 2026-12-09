@@ -304,6 +304,7 @@
     }
     .modal-head h3 { font-size: 17px; font-weight: 800; }
     #dtBody { flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+    .dt-store-foot { flex-shrink: 0; padding-top: 12px; margin-top: 10px; border-top: 1px solid var(--border); }
     .close-btn { font-size: 20px; color: var(--ink-muted); padding: 4px 8px; }
     .cart-items { overflow-y: auto; display: grid; gap: 10px; margin-bottom: 14px; }
     .cart-item {
@@ -544,6 +545,10 @@
         <button class="close-btn" onclick="closeDetail()">✕</button>
       </div>
       <div id="dtBody"></div>
+      <div class="dt-store-foot">
+        <a class="btn-lg btn-store" id="dtStoreLink" style="width:100%; justify-content:center;" href="https://smartstore.naver.com/monglestudiohome" target="_blank" rel="noopener noreferrer">네이버 스마트스토어에서 구매하기</a>
+        <div style="font-size:11px; color:var(--ink-muted); text-align:center; margin-top:6px;">카드·네이버페이 결제 · 스마트스토어에서 바로 주문하실 수 있어요</div>
+      </div>
     </div>
   </div>
 
@@ -720,9 +725,8 @@
           <strong style="font-size:18px;">${formatWon(p.price)}</strong>
           <button class="pill-btn pill-accent" onclick="closeDetail(); addToCart('${p.id}')">+ 장바구니 담기</button>
         </div>
-        <a class="btn-lg btn-store" style="width:100%; margin-top:10px; justify-content:center;" href="${p.storeUrl || STORE_URL}" target="_blank" rel="noopener noreferrer">네이버 스마트스토어에서 구매하기</a>
-        <div style="font-size:11px; color:var(--ink-muted); text-align:center; margin-top:6px;">카드·네이버페이 결제 · 스마트스토어에서 바로 주문하실 수 있어요</div>
       `;
+      document.getElementById('dtStoreLink').href = p.storeUrl || STORE_URL;
       document.getElementById('detailModal').classList.add('open');
     }
     function closeDetail() {

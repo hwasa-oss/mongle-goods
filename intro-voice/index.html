@@ -276,7 +276,7 @@
         <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
         <span id="playLabel">음성 자기소개 듣기</span>
       </button>
-      <p class="status" id="status">약 19초 · 00:00 / 00:19</p>
+      <p class="status" id="status">약 16초 · 00:00 / 00:16</p>
       <audio id="audio" controls preload="metadata" playsinline>
         <source src="./intro.mp3" type="audio/mpeg" />
         브라우저에서 오디오를 재생할 수 없습니다.
@@ -287,7 +287,7 @@
       <p>안녕하세요, <strong>약속을 지키는 사람 김민혜</strong>입니다. 저는 요령보다 정석, 말보다 결과로 증명하는 성실함이 강점입니다. 어디서든 '김민혜에게 맡기면 안심된다'는 말을 듣는 신뢰의 아이콘이 되겠습니다.</p>
     </blockquote>
 
-    <p class="foot">음성 자기소개 · 19초</p>
+    <p class="foot">음성 자기소개 · 16초</p>
   </main>
 
   <script>
@@ -312,8 +312,8 @@
       }
 
       function updateStatus() {
-        var dur = isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 19;
-        status.textContent = '약 19초 · ' + fmt(audio.currentTime) + ' / ' + fmt(dur);
+        var dur = isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 16;
+        status.textContent = '약 16초 · ' + fmt(audio.currentTime) + ' / ' + fmt(dur);
         if (audio.ended) setPlaying(false);
       }
 
